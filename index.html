@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diyan Shah — blog</title>
+<style>
+  :root {
+    --accent: #b4526a;     /* nav pill, separators, rules, link hover */
+    --bg: #fffcf5;
+    --ink: #1c1c1c;
+    --muted: #6b6b6b;
+    --top-space: 240px;    /* space above your name */
+    --shift: 20px;         /* how far the whole page sits right of center */
+  }
+
+  body { margin: 0; background: var(--bg); }
+
+  .page {
+    color: var(--ink);
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    font-size: 20px;
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+
+  main {
+    max-width: 842px;
+    margin: 0 auto;
+    padding: var(--top-space) 24px 64px;
+    box-sizing: border-box;
+    position: relative;
+    left: clamp(0px, calc((100vw - 842px) / 2), var(--shift));
+    display: flex;
+    flex-direction: column;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  a:hover { color: var(--accent); }
+
+  p { margin: 0; }
+  ul {
+    margin: 0;
+    padding-left: 12px;
+    list-style-type: "~";
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  li { padding-left: 22px; }
+  li::marker { color: var(--muted); }
+
+  /* text column + sketch */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 40px;
+  }
+  .text {
+    flex: 999 1 480px;
+    min-width: 0;
+    position: relative;
+    z-index: 1;            /* keeps text above the sketch */
+    display: flex;
+    flex-direction: column;
+  }
+  .fig {
+    flex: 0 0 auto;
+    width: 460px;
+    height: auto;
+    margin: -8px -78px 0 -218px;   /* left value = how far the text runs into the sketch */
+    mix-blend-mode: multiply;      /* white background takes the page color */
+    opacity: 0.92;
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
+    mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
+    pointer-events: none;
+  }
+
+  h1 {
+    margin: 0 0 24px;
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h1 a { text-decoration: none; }
+
+  .bio { display: flex; flex-direction: column; gap: 24px; }
+
+  nav {
+    margin-top: 36px;
+    padding-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  nav a { padding: 6px 7px; border-radius: 6px; text-decoration: none; }
+  nav a[aria-current="page"] {
+    margin-left: -7px;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .sep { color: var(--accent); }
+
+  #blog { margin-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+  .tagline { font-style: italic; }
+  #blog em { color: var(--muted); }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 17px;
+    color: #5c5647;
+  }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+  .contact a { padding: 8px 0; }
+  .updated { font-style: italic; }
+
+  /* phone: sketch drops below the text and centers */
+  @media (max-width: 732px) {
+    .fig { margin: 8px auto 0; width: 100%; max-width: 340px; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<main>
+
+  <div class="row">
+    <div class="text">
+
+      <h1><a href="#top">diyan shah</a></h1>
+
+      <header class="bio">
+        <p>i study applied math and computer science at <a href="#">uc berkeley</a>. [one more line about you: what you're into, where you're from, what you're known for.]</p>
+        <p>right now i'm [what you're working on: research, what you're building, what you're teaching or writing]. previously [one or two things you've done]. lately i can't stop thinking about:</p>
+        <ul>
+          <li><a href="#">[interest one]</a>, and why it matters to you</li>
+          <li><a href="#">[interest two]</a>, in a few words</li>
+          <li><a href="#">[interest three]</a>, in a few words</li>
+          <li><a href="#">[interest four]</a>, in a few words</li>
+        </ul>
+      </header>
+
+      <nav aria-label="Sections">
+        <a href="#blog" aria-current="page">blog</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#">research</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#">experience</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#">projects</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#">courses</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#">hobbies</a>
+      </nav>
+
+      <section id="blog">
+        <p class="tagline">[a line you like: a quote, a motto, a sentence of your own.]</p>
+        <ul>
+          <li><a href="#">[your newest post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[post title] <em>(mon yyyy)</em></a></li>
+          <li><a href="#">[your oldest post title] <em>(mon yyyy)</em></a></li>
+        </ul>
+      </section>
+
+    </div>
+    <img class="fig" src="sketch.png" alt="Line sketch of a figure in sunglasses with hands in pockets">
+  </div>
+
+  <footer>
+    <div class="contact">
+      <a href="mailto:[your email]">email</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="#">linkedin</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="#">github</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="#">rss</a>
+    </div>
+    <p class="updated">last updated [mon d, yyyy]</p>
+  </footer>
+
+</main>
+</div>
+</body>
+</html>
